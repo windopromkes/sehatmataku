@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>sehatmataku - Medical Grade Eye Test</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- LANDING PAGE OVERLAY -->
+    <div id="landing-overlay" class="landing-overlay">
+        <div class="landing-left">
+            <div class="landing-content">
+                <div class="landing-brand">
+                    <div class="brand-logo"><i class="fas fa-eye"></i></div>
+                    <span class="brand-text">sehatmataku</span>
+                </div>
+                
+                <h1 class="landing-title">Jaga Mata,<br><span style="color: var(--accent-blue);">Jaga Masa Depan.</span></h1>
+                <p class="landing-subtitle">Platform edukasi interaktif dan tes kesehatan mata mandiri untuk remaja. Yuk, cek kondisi matamu sekarang!</p>
+                
+                <div class="login-box">
+                    <label for="user-name-input" class="input-label">Siapa nama kamu?</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user input-icon"></i>
+                        <input type="text" id="user-name-input" placeholder="Tulis namamu disini..." autocomplete="off">
+                    </div>
+                    <button class="btn-primary btn-landing" onclick="enterApp()">Mulai Petualangan <i class="fas fa-rocket"></i></button>
+                </div>
+                
+                <p class="landing-footer">
+                    &copy; 2024 Sehatmataku. Project Skripsi by Windo.
+                </p>
+            </div>
+        </div>
+        <div class="landing-right">
+            <div class="landing-visual">
+                <div class="visual-circle"></div>
+                <i class="fas fa-glasses visual-icon-main"></i>
+                <div class="float-item float-1"><i class="fas fa-eye"></i></div>
+                <div class="float-item float-2"><i class="fas fa-check"></i></div>
+                <div class="float-item float-3"><i class="fas fa-star"></i></div>
+            </div>
+        </div>
+    </div>
+
+    <nav>
+        <div class="nav-inner">
+            <div style="display: flex; align-items: center;">
+                <a href="#" class="logo" onclick="navigate('education')"><i class="fas fa-eye"></i> sehatmataku</a>
+                <span style="font-size: 12px; color: var(--text-secondary); margin-left: 8px; font-weight: normal;">Website ini dibuat oleh Windo sebagai media skripshit</span>
+            </div>
+            <div class="nav-menu">
+                <button onclick="navigate('education')" id="nav-edu" class="active-nav"><i class="fas fa-book-medical"></i> Pengetahuan</button>
+                <button onclick="navigate('home')" id="nav-home"><i class="fas fa-clipboard-check"></i> Tes Mata</button>
+                <button onclick="toggleDarkMode()" id="btn-dark-mode" title="Mode Gelap"><i class="fas fa-moon"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section id="home" class="section">
+            
+            <div class="score-dashboard">
+                <div class="score-header">
+                    <h3 id="passport-title"><i class="fas fa-notes-medical" style="color: var(--accent-blue);"></i> Paspor Kesehatan</h3>
+                    <div id="cal-status-display" class="cal-status-badge">⚠️ Belum Kalibrasi</div>
+                </div>
+                <div class="score-grid">
+                    <div class="score-item"><span class="score-label">Visus</span><span class="score-value" id="val-acuity">-</span><span class="score-status status-empty" id="stat-acuity">--</span></div>
+                    <div class="score-item"><span class="score-label">Warna</span><span class="score-value" id="val-color">-</span><span class="score-status status-empty" id="stat-color">--</span></div>
+                    <div class="score-item"><span class="score-label">Silinder</span><span class="score-value" id="val-asti">-</span><span class="score-status status-empty" id="stat-asti">--</span></div>
+                    <div class="score-item"><span class="score-label">Kontras</span><span class="score-value" id="val-cont">-</span><span class="score-status status-empty" id="stat-cont">--</span></div>
+                </div>
+                <div style="margin-top: 15px; text-align: right;">
+                     <button class="btn-secondary" style="font-size: 11px;" onclick="window.open('https://forms.google.com/your-form-url', '_blank')">Isi Google Form ➔</button>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-bottom: 30px;">
+            <h1 id="welcome-title">sehatmataku By Windo</h1>
+                <p class="subtitle">Tes di website ini hanya tes awal ya 👀
+Untuk hasil yang lebih akurat, tetap periksa ke dokter mata. @windoanggara </p>
+                <button id="btn-cal-home" class="btn-primary" onclick="navigate('calibration')"><i class="fas fa-ruler-combined"></i> Atur Kalibrasi Layar</button>
+            </div>
+            
+            <div class="card-grid">
+                <div class="card locked" onclick="checkCalAndStart('acuity')">
+                    <div class="card-icon"><i class="fas fa-font"></i></div>
+                    <h3>Tes Ketajaman Mata</h3>
+                    <p>(Untuk melihat seberapa jelas penglihatanmu)</p>
+                </div>
+                <div class="card locked" onclick="checkCalAndStart('color')">
+                    <div class="card-icon"><i class="fas fa-palette"></i></div>
+                    <h3>Tes Buta Warna</h3>
+                    <p>(Untuk mengetahui kemampuan mengenali warna)</p>
+                </div>
+                <div class="card locked" onclick="checkCalAndStart('astigmatism')">
+                    <div class="card-icon"><i class="fas fa-bullseye"></i></div>
+                    <h3>Tes Silinder</h3>
+                    <p>(Untuk mengecek penglihatan buram atau berbayang)</p>
+                </div>
+                <div class="card locked" onclick="checkCalAndStart('contrast')">
+                    <div class="card-icon"><i class="fas fa-adjust"></i></div>
+                    <h3>Tes Kontras Penglihatan</h3>
+                    <p>(Untuk melihat kemampuan membedakan terang dan gelap)</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="education" class="section active">
+            <!-- Judul Besar (Terpisah) -->
+            <div class="edu-header-banner edu-step active-step">
+                <h2 id="edu-main-title" class="edu-title-gradient">Edukasi Kesehatan Mata untuk Remaja</h2>
+                <span class="edu-desc-pill"><i class="fas fa-check-circle" style="margin-right: 5px;"></i> Panduan lengkap menjaga penglihatan di era digital.</span>
+                
+                <!-- Floating Icons for Parallax -->
+                <div class="banner-floating-icon icon-1">👓</div>
+                <div class="banner-floating-icon icon-2">👁️</div>
+                <div class="banner-floating-icon icon-3">📱</div>
+                <div class="banner-floating-icon icon-4">💡</div>
+
+                <button class="btn-next-step" onclick="revealNextStep(this)">Materi Selanjutnya <i class="fas fa-arrow-down"></i></button>
+            </div>
+
+            <!-- Anatomy Scanner Interactive -->
+            <div class="edu-box-light edu-step" style="padding: 20px; overflow: hidden;">
+                <h3 class="edu-sub-title" style="margin-bottom: 10px;"><i class="fas fa-microscope"></i> Mau Tau <span class="highlight-marker" style="margin: 0 8px;">Anatomi Mata</span> Kita?</h3>
+                <p style="margin-bottom: 20px; color: #334155; font-size: 16px; font-weight: 600; text-align: center;">Gerakan kursor atau jari di area bawah untuk melihat bagian dalam mata.</p>
+                
+                <div class="anatomy-scanner" id="anatomy-scanner" onmousemove="updateScanner(event)" ontouchmove="updateScanner(event)" onmouseleave="resetScanner()">
+                    <!-- Layer Luar -->
+                    <div class="anatomy-layer layer-out">
+                        <img src="frontmata.png" class="ana-img" alt="Mata Normal">
+                    </div>
+                    
+                    <!-- Layer Dalam (X-Ray) -->
+                    <div class="anatomy-layer layer-in" id="anatomy-in">
+                        <img src="backmata.png" class="ana-img" alt="Saraf Retina">
+                    </div>
+
+                </div>
+                
+                <!-- Info Tambahan untuk Soal No. 1 (Fungsi Iris) -->
+                <p style="font-size: 13px; background: #f0f9ff; padding: 12px; border-radius: 12px; border-left: 5px solid var(--accent-blue); margin-top: 20px; text-align: left; color: #334155; line-height: 1.5;"><strong>💡 Info Anatomi:</strong> Tahukah kamu? Bagian <strong>Iris</strong> mata berfungsi mengatur jumlah cahaya yang masuk ke mata dengan cara menyesuaikan besar kecilnya pupil, agar penglihatan tetap jelas baik di tempat terang maupun gelap.</p>
+
+                <div class="indicator-box">
+                    <span class="indicator-badge">LEVEL UP! 🚀</span>
+                    <div style="font-size: 40px;">📌</div>
+                    <div>
+                        <strong style="color: #92400e; font-size: 16px;">Indikator Pengetahuan:</strong>
+                        <p style="color: #b45309; font-size: 14px; margin-top: 4px; font-weight: 600;">"Siswa mengetahui anatomi mata."</p>
+                    </div>
+                </div>
+                <button class="btn-next-step" onclick="revealNextStep(this)">Materi Selanjutnya <i class="fas fa-arrow-down"></i></button>
+            </div>
+
+            <!-- 2. Pengenalan -->
+            <div class="edu-box-light edu-step">
+                <h3 class="edu-sub-title"><i class="fas fa-info-circle"></i> Kenapa Kita Harus <span class="highlight-marker orange" style="margin: 0 8px;">Jaga Mata</span> Kita?</h3>
+                <p style="font-size: 16px; line-height: 1.6; color: #334155; font-weight: 600; margin-bottom: 20px; text-align: center;">
+                    Nah! Kartu dibawah ini akan menjelaskan mengapa kita perlu menjaga mata kita.
+                </p>
+                
+                <div class="flip-grid">
+                    <!-- Card 1 -->
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <i class="fas fa-camera flip-icon"></i>
+                                <h4 style="font-size: 18px; font-weight: 800;">Indra Utama Manusia</h4>
+                                <span class="flip-hint"><i class="fas fa-sync-alt"></i> Buka Kartu</span>
+                            </div>
+                            <div class="flip-card-back">
+                                <p>Sebagian besar informasi dari lingkungan sekitar diterima melalui mata.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <i class="fas fa-brain flip-icon" style="color: var(--accent-orange);"></i>
+                                <h4 style="font-size: 18px; font-weight: 800;">Penghubung ke Otak</h4>
+                                <span class="flip-hint"><i class="fas fa-sync-alt"></i> Buka Kartu</span>
+                            </div>
+                            <div class="flip-card-back" style="background: linear-gradient(135deg, var(--accent-orange), #ea580c);">
+                                <p>Mata membantu otak mengenali bentuk, warna, dan gerakan dengan cepat.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <i class="fas fa-heart-pulse flip-icon" style="color: var(--success);"></i>
+                                <h4 style="font-size: 18px; font-weight: 800;">Penunjang Kehidupan</h4>
+                                <span class="flip-hint"><i class="fas fa-sync-alt"></i> Buka Kartu</span>
+                            </div>
+                            <div class="flip-card-back" style="background: linear-gradient(135deg, var(--success), #059669);">
+                                <p>Penglihatan berperan besar dalam belajar, berinteraksi, dan memahami dunia sekitar.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Explanations (Teen Style) -->
+                <div class="fun-fact-grid">
+                    <!-- Card 1 -->
+                    <div class="fun-fact-card gradient-blue">
+                        <div class="fact-icon">🌍</div>
+                        <h5>Fungsi Mata Sehari-hari</h5>
+                        <p>Mata itu GPS alami kita! Memungkinkan kita melihat dunia, mengenali lingkungan, dan mandiri. Bayangin kalau gak ada mata?</p>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="fun-fact-card gradient-purple">
+                        <div class="fact-icon">📚</div>
+                        <h5>Peran dalam Belajar</h5>
+                        <p>80% materi sekolah masuk lewat mata. Mata sehat = Fokus terjaga = Prestasi aman! Jangan sampai matamu rusak ya.</p>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="fun-fact-card gradient-pink">
+                        <div class="fact-icon">🛡️</div>
+                        <h5>Jaga Sejak Remaja!</h5>
+                        <p>Masa remaja itu fase krusial. Kebiasaan buruk sekarang bisa bikin kerusakan permanen pas dewasa. bisa menyesal loh!</p>
+                    </div>
+                </div>
+
+                <div class="indicator-box">
+                    <span class="indicator-badge">LEVEL UP! 🚀</span>
+                    <div style="font-size: 40px;">📌</div>
+                    <div>
+                        <strong style="color: #92400e; font-size: 16px;">Indikator Pengetahuan:</strong>
+                        <p style="color: #b45309; font-size: 14px; margin-top: 4px; font-weight: 600;">"Siswa mengetahui fungsi mata dan pentingnya menjaga kesehatan mata."</p>
+                    </div>
+                </div>
+                <button class="btn-next-step" onclick="revealNextStep(this)">Materi Selanjutnya <i class="fas fa-arrow-down"></i></button>
+            </div>
+
+            <!-- Definisi Paparan Gadget -->
+            <div class="edu-box-light edu-step">
+                <h3 class="edu-sub-title" style="font-family: 'Nunito', sans-serif; font-weight: 900;">Tunggu, Apa Itu <span class="highlight-marker" style="margin: 0 8px; color: #000;">Paparan Gadget?</span> 🤔</h3>
+                <p style="font-size: 17px; line-height: 1.8; color: #334155; font-weight: 600; margin-bottom: 25px; text-align: center; max-width: 720px; margin-left: auto; margin-right: auto; background: #f8fafc; padding: 25px; border-radius: 20px; border: 2px solid #e2e8f0;">
+                    Paparan gadget adalah kondisi ketika mata <span style="background: #fee2e2; color: #ef4444; padding: 2px 8px; border-radius: 6px; font-weight: 800;">terlalu sering</span> atau terlalu lama melihat layar perangkat elektronik.<br><br>
+                    Cahaya dari layar serta kebiasaan menatap dalam <span style="border-bottom: 3px dashed #f59e0b; font-weight: 800;">jarak dekat</span> membuat mata <span style="color: var(--accent-blue); font-weight: 900; font-size: 1.1em;">bekerja lebih keras</span>, terutama jika digunakan tanpa istirahat! 😵
+                </p>
+                
+                <div class="gadget-pop-grid">
+                    <div class="gadget-pop-card">
+                        <span class="pop-icon">📱</span>
+                        <span class="pop-label">Handphone</span>
+                    </div>
+                    <div class="gadget-pop-card">
+                        <span class="pop-icon">💻</span>
+                        <span class="pop-label">Laptop</span>
+                    </div>
+                    <div class="gadget-pop-card">
+                        <span class="pop-icon">📟</span>
+                        <span class="pop-label">Tablet</span>
+                    </div>
+                </div>
+                <button class="btn-next-step" onclick="revealNextStep(this)">Materi Selanjutnya <i class="fas fa-arrow-down"></i></button>
+            </div>
+
+            <div class="edu-hero edu-step">
+                <!-- Decorative background element -->
+                <div class="edu-blob"></div>
+                
+                <!-- 3. Dampak Gadget -->
+                <h3 style="color: white; font-size: 24px; font-weight: 800; margin-bottom: 20px; position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; text-align: center; text-shadow: 0 2px 10px rgba(0,0,0,0.3);"><i class="fas fa-exclamation-triangle" style="color: #FCD34D; margin-right: 12px; font-size: 28px;"></i> Sering Terkena <span style="color: #FCD34D; border-bottom: 3px dashed #FCD34D; margin: 0 8px;">Paparan Gadget</span>? Ada Dampaknya Loh!</h3>
+                <p style="color: #e2e8f0; font-size: 16px; font-weight: 600; margin-bottom: 25px; position: relative; z-index: 2; text-align: center;">Main gadget terlalu lama tanpa istirahat bisa bikin mata cepat capek. Kalau sering terjadi, mata bisa jadi kurang nyaman saat digunakan sehari-hari.</p>
+                
+                <div class="edu-grid-new">
+                    <div class="edu-card-glass">
+                        <div class="glass-icon pink">
+                            <i class="fas fa-low-vision"></i>
+                        </div>
+                        <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 10px; color: #fce7f3; text-align: left;">Gejala Fisik</h3>
+                        
+                        <div class="edu-accordion-item" onclick="this.classList.toggle('active')">
+                            <div class="edu-accordion-header">
+                                <span><i class="fas fa-tired" style="color: #f87171; margin-right: 12px;"></i> Mata Lelah</span>
+                                <i class="fas fa-chevron-down edu-accordion-icon"></i>
+                            </div>
+                            <div class="edu-accordion-content">
+                                <p>Otot mata <strong>tegang</strong> karena fokus terus-menerus. <strong>Istirahatkan</strong> dengan melihat jauh!</p>
+                            </div>
+                        </div>
+                        <div class="edu-accordion-item" onclick="this.classList.toggle('active')">
+                            <div class="edu-accordion-header">
+                                <span><i class="fas fa-eye-slash" style="color: #f87171; margin-right: 12px;"></i> Pandangan Kabur</span>
+                                <i class="fas fa-chevron-down edu-accordion-icon"></i>
+                            </div>
+                            <div class="edu-accordion-content">
+                                <p>Lensa mata kaku (spasme). <strong>Kedipkan mata</strong> lebih sering agar tetap lembab.</p>
+                            </div>
+                        </div>
+                        <div class="edu-accordion-item" onclick="this.classList.toggle('active')">
+                            <div class="edu-accordion-header">
+                                <span><i class="fas fa-head-side-virus" style="color: #f87171; margin-right: 12px;"></i> Sakit Kepala</span>
+                                <i class="fas fa-chevron-down edu-accordion-icon"></i>
+                            </div>
+                            <div class="edu-accordion-content">
+                                <p>Sering terasa di dahi/pelipis. Disebabkan oleh <strong>kelelahan otot mata</strong> akibat fokus pada layar dalam waktu lama (Soal No. 6).</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="edu-card-glass">
+                        <div class="glass-icon blue">
+                            <i class="fas fa-search-minus"></i>
+                        </div>
+                        <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 10px; color: #e0e7ff; text-align: left;">Risiko Jangka Panjang</h3>
+                        
+                        <div class="edu-accordion-item" onclick="this.classList.toggle('active')">
+                            <div class="edu-accordion-header">
+                                <span><i class="fas fa-glasses" style="color: #fbbf24; margin-right: 12px;"></i> Risiko Miopia</span>
+                                <i class="fas fa-chevron-down edu-accordion-icon"></i>
+                            </div>
+                            <div class="edu-accordion-content">
+                                <p>Rabun jauh bisa <strong>bertambah parah</strong> jika terus melihat dekat tanpa henti.</p>
+                            </div>
+                        </div>
+                        <div class="edu-accordion-item" onclick="this.classList.toggle('active')">
+                            <div class="edu-accordion-header">
+                                <span><i class="fas fa-brain" style="color: #fbbf24; margin-right: 12px;"></i> Gangguan Fokus</span>
+                                <i class="fas fa-chevron-down edu-accordion-icon"></i>
+                            </div>
+                            <div class="edu-accordion-content">
+                                <p>Sulit konsentrasi belajar karena <strong>otak kelelahan</strong> memproses visual.</p>
+                            </div>
+                        </div>
+                        <div class="edu-accordion-item" onclick="this.classList.toggle('active')">
+                            <div class="edu-accordion-header">
+                                <span><i class="fas fa-tint" style="color: #fbbf24; margin-right: 12px;"></i> Mata Kering Kronis</span>
+                                <i class="fas fa-chevron-down edu-accordion-icon"></i>
+                            </div>
+                            <div class="edu-accordion-content">
+                                <p>Terjadi karena <strong>frekuensi kedipan mata berkurang</strong> saat fokus menatap layar, sehingga mata jadi kering dan perih.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="indicator-box" style="margin-bottom: 25px;">
+                    <span class="indicator-badge">LEVEL UP! 🚀</span>
+                    <div style="font-size: 40px;">📌</div>
+                    <div>
+                        <strong style="color: #92400e; font-size: 16px;">Indikator Pengetahuan:</strong>
+                        <p style="color: #b45309; font-size: 14px; margin-top: 4px; font-weight: 600;">"Siswa mengetahui dampak penggunaan gadget terhadap kesehatan mata."</p>
+                    </div>
+                </div>
+                <button class="btn-next-step" onclick="revealNextStep(this)">Materi Selanjutnya <i class="fas fa-arrow-down"></i></button>
+            </div>
+
+            <!-- 4 & 5. Faktor Risiko & Blue Light (Interactive) -->
+            <div class="edu-box-light edu-step" style="background: linear-gradient(to bottom right, #1e293b, #0f172a); color: white; border: 1px solid #334155; margin-top: 20px;">
+                    <h3 class="edu-sub-title" style="color: #60a5fa; font-size: 24px;"><i class="fas fa-radiation"></i> Yuk! Cek <span class="highlight-marker" style="margin: 0 8px; color: white;">Level Risiko</span> Gadgetmu</h3>
+                    
+                    <!-- Risk Calculator -->
+                    <div style="text-align: center; padding: 10px 0;">
+                        <div id="risk-emoji" style="font-size: 60px; margin-bottom: 10px; transition: transform 0.2s; display: inline-block;">😎</div>
+                        <h4 id="risk-text" style="font-size: 20px; font-weight: 700; margin-bottom: 5px; color: #4ade80;">Aman Terkendali</h4>
+                        <p style="font-size: 14px; color: #94a3b8; margin-bottom: 15px;">Isi durasi penggunaan gadgetmu (jam):</p>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 15px; max-width: 400px; margin-left: auto; margin-right: auto;">
+                            <div style="text-align: left;">
+                                <label style="font-size: 12px; color: #cbd5e1; display: block; margin-bottom: 4px;">Pagi</label>
+                                <input type="number" id="risk-pagi" class="risk-input" placeholder="0" min="0" max="12" oninput="calculateTotalRisk()">
+                            </div>
+                            <div style="text-align: left;">
+                                <label style="font-size: 12px; color: #cbd5e1; display: block; margin-bottom: 4px;">Siang</label>
+                                <input type="number" id="risk-siang" class="risk-input" placeholder="0" min="0" max="12" oninput="calculateTotalRisk()">
+                            </div>
+                            <div style="text-align: left;">
+                                <label style="font-size: 12px; color: #cbd5e1; display: block; margin-bottom: 4px;">Sore</label>
+                                <input type="number" id="risk-sore" class="risk-input" placeholder="0" min="0" max="12" oninput="calculateTotalRisk()">
+                            </div>
+                            <div style="text-align: left;">
+                                <label style="font-size: 12px; color: #cbd5e1; display: block; margin-bottom: 4px;">Malam</label>
+                                <input type="number" id="risk-malam" class="risk-input" placeholder="0" min="0" max="12" oninput="calculateTotalRisk()">
+                            </div>
+                        </div>
+
+                        <p style="font-size: 14px; color: #cbd5e1; margin-bottom: 10px;">Total: <span id="risk-total-hours" style="font-weight: 800; color: #fff; font-size: 18px;">0</span> Jam</p>
+                        
+                        <!-- Visual Bar -->
+                        <div style="width: 100%; height: 8px; background: #475569; border-radius: 5px; overflow: hidden; margin-bottom: 5px;">
+                            <div id="risk-bar-fill" style="height: 100%; width: 0%; background: #4ade80; transition: width 0.3s, background 0.3s;"></div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-size: 12px; color: #64748b; margin-top: 0;">
+                            <span>0 Jam</span>
+                            <span>12+ Jam</span>
+                        </div>
+                    </div>
+
+                    <hr style="border-color: #334155; margin: 20px 0;">
+
+                    <!-- Blue Light Simulator -->
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 15px;">
+                        <div style="text-align: left;">
+                            <h4 style="font-size: 16px; font-weight: 700; color: #93c5fd; margin-bottom: 5px;">Filter Cahaya Biru! dengan mengklik tombol disamping -></h4>
+                            <p id="bl-desc" style="font-size: 13px; color: #cbd5e1;">Geser tombol untuk melihat pengaruh cahaya gadget terhadap hormon tidur (Melatonin).</p>
+                        </div>
+                        <button id="btn-bl-toggle" onclick="toggleBlueLight()" style="background: #ef4444; border: none; width: 50px; height: 30px; border-radius: 20px; position: relative; cursor: pointer; transition: 0.3s; flex-shrink: 0;">
+                            <div id="bl-knob" style="width: 24px; height: 24px; background: white; border-radius: 50%; position: absolute; top: 3px; left: 3px; transition: 0.3s; box-shadow: 0 2px 5px rgba(0,0,0,0.2);"></div>
+                        </button>
+                    </div>
+                    
+                    <!-- Visual Effect Box -->
+                    <div id="bl-visual" style="background: linear-gradient(to bottom, #3b82f6, #1e3a8a); height: 120px; border-radius: 12px; position: relative; overflow: hidden; transition: 0.5s; display: flex; align-items: center; justify-content: center;">
+                        <div id="bl-overlay" style="position: absolute; inset: 0; background: rgba(0, 100, 255, 0.2); transition: 0.5s;"></div>
+                        <div style="position: relative; z-index: 2; text-align: center;">
+                            <i id="bl-icon" class="fas fa-brain" style="font-size: 40px; color: white; margin-bottom: 10px; filter: drop-shadow(0 0 10px rgba(255,255,255,0.5)); transition: 0.3s;"></i>
+                            <div id="bl-status" style="background: rgba(0,0,0,0.6); padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; color: #fecaca; transition: 0.3s;">⚠️ Melatonin: TERHAMBAT</div>
+                        </div>
+                    </div>
+                    <button class="btn-next-step" onclick="revealNextStep(this)">Materi Selanjutnya <i class="fas fa-arrow-down"></i></button>
+                </div>
+
+            <!-- 6. Laboratorium Mata Sehat (Interactive) -->
+            <div class="edu-box-light edu-step" style="background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.5);">
+                <h3 class="edu-sub-title"><i class="fas fa-gamepad"></i> Yuk Atur <span class="highlight-marker" style="margin: 0 8px;">Cara Kita Pakai</span> Gadget!</h3>
+                <p style="font-size: 16px; color: #334155; font-weight: 600; margin-bottom: 25px; text-align: center;">Gadget memang nggak bisa lepas dari keseharian kita. Tapi kalau dipakai dengan cara yang tepat, mata tetap aman dan nyaman.</p>
+
+                <!-- Simulation Visual -->
+                <div class="sim-visual" id="sim-visual">
+                    <div id="sim-light-effect" class="sim-light-beam"></div>
+                    
+                    <div class="sim-lamp-group">
+                        <div class="sim-lamp-cord"></div>
+                        <i class="fas fa-lightbulb sim-lamp-head"></i>
+                    </div>
+                    
+                    <div class="sim-light-status" id="sim-light-text"><i class="fas fa-power-off"></i> Lampu Mati</div>
+                    <span class="sim-dist-label" id="sim-dist-text"><i class="fas fa-exclamation-circle"></i> 15 cm (Terlalu Dekat)</span>
+                    
+                    <i class="fas fa-user" id="sim-char"></i>
+                    <div class="sim-dist-line">
+                    </div>
+                    <i class="fas fa-mobile-alt" id="sim-screen"></i>
+                </div>
+
+                <!-- Feedback Text -->
+                <div id="sim-feedback" class="sim-feedback">
+                    Kondisi ruangan masih gelap dan jarak terlalu dekat. Mata cepat lelah! 😱
+                </div>
+
+                <!-- Controls -->
+                <div class="sim-controls">
+                    <button class="sim-btn" id="btn-sim-dist" onclick="toggleSim('dist')"><i class="fas fa-ruler-horizontal"></i> Jarak Ideal</button>
+                    <button class="sim-btn" id="btn-sim-light" onclick="toggleSim('light')"><i class="fas fa-lightbulb"></i> Pencahayaan</button>
+                </div>
+                <button class="btn-next-step" onclick="revealNextStep(this)">Materi Selanjutnya <i class="fas fa-arrow-down"></i></button>
+            </div>
+
+            <!-- Tips Tambahan -->
+            <div class="edu-box-light edu-step" style="background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.5);">
+                    <h4 style="font-size: 22px; font-weight: 900; color: #1e293b; margin-bottom: 10px; text-align: center; font-family: 'Nunito', sans-serif;">✨ Beberapa Tips Menjaga Kesehatan Mata dari Gadget ✨</h4>
+                    <p style="text-align: center; font-size: 14px; color: #64748b; font-weight: 600; margin-bottom: 20px;">Sobat, ternyata kebiasaan melihat dekat dengan menggunakan gadget, berisiko terhadap mata lelah yang bila dilakukan terus menerus akan berisiko terhadap gangguan penglihatan. Berikut tips bagi sobat CERDIK semua tips untuk menjaga kesehatan mata.</p>
+                    
+                    <div class="bento-grid">
+                        <!-- Item 1 -->
+                        <div class="bento-item bento-1">
+                            <div class="bento-icon">📏</div>
+                            <div class="bento-title">Jaga Jarak Pandang</div>
+                            <div class="bento-desc">Minimal 40-50 cm dari layar. Jangan deket banget ya.</div>
+                        </div>
+                        <!-- Item 2 -->
+                        <div class="bento-item bento-2">
+                            <div class="bento-icon">🔅</div>
+                            <div class="bento-title">Kurangi Kecerahan Layar</div>
+                            <div class="bento-desc">Jangan bikin silau. Mode gelap lebih baik.</div>
+                        </div>
+                        <!-- Item 3 -->
+                        <div class="bento-item bento-3">
+                            <div class="bento-icon">⏱️</div>
+                            <div class="bento-title">Melakukan rule 20 : 20 : 20</div>
+                            <div class="bento-desc">20 menit main, 20 detik alihkan pandangan. sejauh 20 kaki</div>
+                        </div>
+                        <!-- Item 4 -->
+                        <div class="bento-item bento-4">
+                            <div class="bento-icon">💆</div>
+                            <div class="bento-title">Relaksasi Mata</div>
+                            <div class="bento-desc">Lakukanlah relaksasi mata dengan cara meletakan hangatnya tangan diatas kelopak mata</div>
+                        </div>
+                        <!-- Item 5 -->
+                        <div class="bento-item bento-5">
+                            <div class="bento-icon">⏳</div>
+                            <div class="bento-title">Harus Bisa Membatasi Waktu</div>
+                            <div class="bento-desc">Durasi gadget harus dibatasi maksimal selama 2 jam.</div>
+                        </div>
+                        <!-- Item 6 (New for Soal No. 9) -->
+                        <div class="bento-item bento-6">
+                            <div class="bento-icon">🌳</div>
+                            <div class="bento-title">Perbanyak Aktivitas Luar</div>
+                            <div class="bento-desc">Melihat objek jauh di luar ruangan membantu menjaga kesehatan mata.</div>
+                        </div>
+                    </div>
+
+                    <div class="indicator-box">
+                        <span class="indicator-badge">LEVEL UP! 🚀</span>
+                        <div style="font-size: 40px;">📌</div>
+                        <div>
+                            <strong style="color: #92400e; font-size: 16px;">Indikator Pengetahuan:</strong>
+                            <p style="color: #b45309; font-size: 14px; margin-top: 4px; font-weight: 600;">"Siswa paham cara menjaga kesehatan mata dari gadget."</p>
+                        </div>
+                    </div>
+                <button class="btn-next-step" onclick="revealNextStep(this)">Materi Selanjutnya <i class="fas fa-arrow-down"></i></button>
+            </div>
+
+            <!-- 7. Arena Mitos vs Fakta (Informational) -->
+            <div class="edu-box-light edu-step" style="background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%); border: 2px dashed #fdba74; padding: 30px; position: relative; overflow: hidden;">
+                <div style="position: absolute; top: -20px; right: -20px; font-size: 150px; opacity: 0.05; color: #f97316; transform: rotate(15deg); pointer-events: none;"><i class="fas fa-question"></i></div>
+                <h3 class="edu-sub-title" style="margin-bottom: 10px;"><i class="fas fa-check-double" style="color: var(--accent-orange);"></i> <span class="highlight-marker orange" style="margin: 0 8px;">Mitos vs Fakta</span> Seputar Kesehatan Mata</h3>
+                <p style="font-size: 16px; color: #334155; font-weight: 600; margin-bottom: 20px; text-align: center;">Gak semua yang sering kita dengar soal kesehatan mata itu benar. Di sini, kamu bisa bedain mana mitos dan mana fakta biar nggak salah paham soal mata.</p>
+                
+                <div class="myth-list">
+                    <div class="myth-item" onclick="this.classList.toggle('revealed')">
+                        <span class="badge-myth"><i class="fas fa-times"></i> MITOS</span>
+                        <div class="myth-text-main">Wortel bisa menyembuhkan mata minus secara total.</div>
+                        <div class="myth-action">Bongkar Faktanya <i class="fas fa-arrow-right"></i></div>
+                        
+                        <div class="myth-fact-box">
+                            <span class="badge-fact"><i class="fas fa-check"></i> FAKTA</span>
+                            <p style="font-size: 15px; color: #14532d; font-weight: 600; line-height: 1.5;">Wortel mengandung Vitamin A yang bagus untuk saraf mata, tapi <strong>tidak bisa mengurangi minus</strong> yang sudah ada.</p>
+                        </div>
+                    </div>
+
+                    <div class="myth-item" onclick="this.classList.toggle('revealed')">
+                        <span class="badge-myth"><i class="fas fa-times"></i> MITOS</span>
+                        <div class="myth-text-main">Pakai kacamata terus-menerus bikin minus nambah.</div>
+                        <div class="myth-action">Bongkar Faktanya <i class="fas fa-arrow-right"></i></div>
+                        
+                        <div class="myth-fact-box">
+                            <span class="badge-fact"><i class="fas fa-check"></i> FAKTA</span>
+                            <p style="font-size: 15px; color: #14532d; font-weight: 600; line-height: 1.5;">Justru sebaliknya! Tidak memakai kacamata membuat mata <strong>bekerja lebih keras</strong> (akomodasi) dan bisa memperparah minus.</p>
+                        </div>
+                    </div>
+
+                    <div class="myth-item" onclick="this.classList.toggle('revealed')">
+                        <span class="badge-myth"><i class="fas fa-times"></i> MITOS</span>
+                        <div class="myth-text-main">Mengucek mata saat kelilipan itu aman.</div>
+                        <div class="myth-action">Bongkar Faktanya <i class="fas fa-arrow-right"></i></div>
+                        
+                        <div class="myth-fact-box">
+                            <span class="badge-fact"><i class="fas fa-check"></i> FAKTA</span>
+                            <p style="font-size: 15px; color: #14532d; font-weight: 600; line-height: 1.5;">Bahaya! Mengucek bisa <strong>menggores kornea</strong>. Lebih baik kedipkan mata dalam air bersih atau gunakan obat tetes.</p>
+                        </div>
+                    </div>
+
+                    <!-- New Myth for Soal No. 10 -->
+                    <div class="myth-item" onclick="this.classList.toggle('revealed')">
+                        <span class="badge-myth"><i class="fas fa-times"></i> MITOS</span>
+                        <div class="myth-text-main">Main gadget di ruangan gelap itu lebih aman dan fokus.</div>
+                        <div class="myth-action">Bongkar Faktanya <i class="fas fa-arrow-right"></i></div>
+                        
+                        <div class="myth-fact-box">
+                            <span class="badge-fact"><i class="fas fa-check"></i> FAKTA</span>
+                            <p style="font-size: 15px; color: #14532d; font-weight: 600; line-height: 1.5;">Salah besar! Perbedaan kontras cahaya layar dan ruangan gelap membuat mata <strong>bekerja lebih keras</strong> dan cepat lelah.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="indicator-box">
+                    <span class="indicator-badge">LEVEL UP! 🚀</span>
+                    <div style="font-size: 40px;">📌</div>
+                    <div>
+                        <strong style="color: #92400e; font-size: 16px;">Indikator Pengetahuan:</strong>
+                        <p style="color: #b45309; font-size: 14px; margin-top: 4px; font-weight: 600;">"Siswa bisa membedakan mana yang mitos atau fakta tentang kesehatan mata."</p>
+                    </div>
+                </div>
+                <button class="btn-next-step" onclick="revealNextStep(this)">Materi Selanjutnya <i class="fas fa-arrow-down"></i></button>
+            </div>
+
+            <!-- 8. Video Rekomendasi -->
+            <div class="edu-box-light edu-step">
+                <h3 class="edu-sub-title"><i class="fab fa-youtube" style="color: #FF0000;"></i> Yuk Pahami Lewat <span class="highlight-marker" style="margin: 0 8px;">Video!</span></h3>
+                <p style="font-size: 16px; color: #334155; font-weight: 600; margin-bottom: 20px; text-align: center;">Lewat video singkat dan mudah dipahami, kamu bisa tahu cara menjaga kesehatan mata dan dampak penggunaan gadget dengan cara yang lebih seru.</p>
+                
+                <div class="video-grid">
+                    <a href="https://www.youtube.com/watch?v=D8se4rG69l8" target="_blank" class="video-card">
+                        <div class="video-thumbnail">
+                            <div class="video-overlay"><i class="fas fa-play"></i></div>
+                            <img src="https://img.youtube.com/vi/D8se4rG69l8/mqdefault.jpg" onerror="this.src='https://placehold.co/320x180/e2e8f0/1e293b?text=Tips+Mata+Sehat'" alt="Video 1">
+                        </div>
+                        <div class="video-info">
+                            <h4>7 Tips Menjaga Kesehatan Mata</h4>
+                            <p><i class="fas fa-user-md"></i> Dokter Indonesia</p>
+                        </div>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=MFA8tDi31LU" target="_blank" class="video-card">
+                        <div class="video-thumbnail">
+                            <div class="video-overlay"><i class="fas fa-play"></i></div>
+                            <img src="https://img.youtube.com/vi/MFA8tDi31LU/mqdefault.jpg" onerror="this.src='https://placehold.co/320x180/e2e8f0/1e293b?text=Bahaya+Blue+Light'" alt="Video 2">
+                        </div>
+                        <div class="video-info">
+                            <h4>Bahaya Sinar Biru Gadget</h4>
+                            <p><i class="fas fa-laptop-medical"></i> Edukasi Kesehatan</p>
+                        </div>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=XvqFAQeG750" target="_blank" class="video-card">
+                        <div class="video-thumbnail">
+                            <div class="video-overlay"><i class="fas fa-play"></i></div>
+                            <img src="https://img.youtube.com/vi/XvqFAQeG750/mqdefault.jpg" onerror="this.src='https://placehold.co/320x180/e2e8f0/1e293b?text=Senam+Mata'" alt="Video 3">
+                        </div>
+                        <div class="video-info">
+                            <h4>Senam Mata Sederhana</h4>
+                            <p><i class="fas fa-running"></i> Tips Sehat</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="indicator-box">
+                    <span class="indicator-badge">LEVEL UP! 🚀</span>
+                    <div style="font-size: 40px;">📌</div>
+                    <div>
+                        <strong style="color: #92400e; font-size: 16px;">Indikator Pengetahuan:</strong>
+                        <p style="color: #b45309; font-size: 14px; margin-top: 4px; font-weight: 600;">"Siswa mempelajari dengan video berharap bisa lebih mengerti menggunakan beberapa rekomendasi video menarik."</p>
+                    </div>
+                </div>
+                <button class="btn-next-step" onclick="revealNextStep(this)">Materi Selanjutnya <i class="fas fa-arrow-down"></i></button>
+            </div>
+
+            <!-- 10. Refleksi Sikap (Moved from Attitude) -->
+            <div class="edu-box-light edu-step">
+                <h3 class="edu-sub-title"><i class="fas fa-search"></i> Seberapa Sehat Kebiasaan Gadget Kamu?</h3>
+                <p style="text-align: center; color: #64748b; margin-bottom: 20px; font-weight: 600;">Tap kartu di bawah ini yang <span style="color: var(--danger);">sering kamu lakukan</span>:</p>
+                
+                <div class="habit-grid">
+                    <div class="habit-card" onclick="toggleHabit(this)">
+                        <div class="habit-icon">🕒</div>
+                        <div class="habit-info">
+                            <h4>Durasi Lama</h4>
+                            <p>Main gadget > 3 jam sehari</p>
+                        </div>
+                        <div class="habit-status"><i class="fas fa-check"></i></div>
+                    </div>
+                    <div class="habit-card" onclick="toggleHabit(this)">
+                        <div class="habit-icon">👀</div>
+                        <div class="habit-info">
+                            <h4>Lupa Kedip</h4>
+                            <p>Jarang istirahat saat main</p>
+                        </div>
+                        <div class="habit-status"><i class="fas fa-check"></i></div>
+                    </div>
+                    <div class="habit-card" onclick="toggleHabit(this)">
+                        <div class="habit-icon">🛌</div>
+                        <div class="habit-info">
+                            <h4>Rebahan Gelap</h4>
+                            <p>Main HP sebelum tidur/gelap</p>
+                        </div>
+                        <div class="habit-status"><i class="fas fa-check"></i></div>
+                    </div>
+                    <div class="habit-card" onclick="toggleHabit(this)">
+                        <div class="habit-icon">📏</div>
+                        <div class="habit-info">
+                            <h4>Terlalu Dekat</h4>
+                            <p>Jarak mata ke layar < 30cm</p>
+                        </div>
+                        <div class="habit-status"><i class="fas fa-check"></i></div>
+                    </div>
+                    <div class="habit-card" onclick="toggleHabit(this)">
+                        <div class="habit-icon">🌳</div>
+                        <div class="habit-info">
+                            <h4>Kurang Main Luar</h4>
+                            <p>Jarang aktivitas outdoor</p>
+                        </div>
+                        <div class="habit-status"><i class="fas fa-check"></i></div>
+                    </div>
+                </div>
+
+                <button class="btn-primary" onclick="checkHabits()" style="margin: 30px auto 0; display: flex; box-shadow: 0 10px 20px rgba(255, 107, 0, 0.3);">Cek Hasil Saya 🕵️</button>
+                
+                <div id="habit-result" class="habit-result-box" style="display: none;">
+                    <div id="habit-meter-wrapper" style="margin-bottom: 15px;">
+                        <div class="habit-meter-bg"><div id="habit-meter-fill"></div></div>
+                    </div>
+                    <h4 id="habit-result-title" style="font-size: 22px; font-weight: 800; margin-bottom: 10px;"></h4>
+                    <p id="habit-result-desc" style="font-weight: 600; font-size: 16px; line-height: 1.6;"></p>
+                </div>
+                <button id="btn-next-habit" class="btn-next-step" onclick="revealNextStep(this)" style="display: none;">Materi Selanjutnya <i class="fas fa-arrow-down"></i></button>
+            </div>
+
+            <!-- 12. Komitmen (Moved from Attitude) -->
+            <div class="edu-box-light edu-step" style="text-align: center; border: 2px dashed var(--accent-orange); background: #fff7ed;">
+                <h3 class="edu-sub-title" style="color: #c2410c;"><i class="fas fa-hand-holding-heart"></i> Komitmen Menjaga Mata Sehat</h3>
+                <p style="margin-bottom: 20px; font-weight: 600; color: #9a3412;">Tap kartu di bawah untuk mengunci janjimu:</p>
+                
+                <div class="commit-grid">
+                    <div class="commit-card" onclick="toggleCommit(this)">
+                        <div class="commit-icon">📵</div>
+                        <div class="commit-info">
+                            <h4>Kurangi Gadget</h4>
+                            <p>Batasi penggunaan harian</p>
+                        </div>
+                        <div class="commit-status"><i class="fas fa-lock"></i></div>
+                    </div>
+                    <div class="commit-card" onclick="toggleCommit(this)">
+                        <div class="commit-icon">⏱️</div>
+                        <div class="commit-info">
+                            <h4>Istirahat 20-20-20</h4>
+                            <p>Rehat tiap 20 menit</p>
+                        </div>
+                        <div class="commit-status"><i class="fas fa-lock"></i></div>
+                    </div>
+                    <div class="commit-card" onclick="toggleCommit(this)">
+                        <div class="commit-icon">📏</div>
+                        <div class="commit-info">
+                            <h4>Jaga Jarak</h4>
+                            <p>Minimal 40-50 cm</p>
+                        </div>
+                        <div class="commit-status"><i class="fas fa-lock"></i></div>
+                    </div>
+                    <div class="commit-card" onclick="toggleCommit(this)">
+                        <div class="commit-icon">💡</div>
+                        <div class="commit-info">
+                            <h4>Cahaya Cukup</h4>
+                            <p>Hindari ruang gelap</p>
+                        </div>
+                        <div class="commit-status"><i class="fas fa-lock"></i></div>
+                    </div>
+                </div>
+
+                <button id="btn-commit" class="btn-primary" onclick="submitCommitment()" style="margin: 30px auto 0; background: var(--accent-orange); box-shadow: 0 10px 20px rgba(255, 107, 0, 0.3);">✋ Saya Berjanji!</button>
+                
+                <div id="commit-success" style="display: none; margin-top: 30px; animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);">
+                    <div style="font-size: 60px; margin-bottom: 10px;">🎉</div>
+                    <h4 style="color: var(--success); font-weight: 900; font-size: 22px; margin-bottom: 5px;">Komitmen Diterima!</h4>
+                    <p style="color: #334155; font-weight: 600;">Kamu resmi menjadi pahlawan untuk matamu sendiri.</p>
+                    <div style="margin-top: 15px; padding: 15px; background: #fff; border: 2px solid #e2e8f0; border-radius: 12px; display: inline-block;">
+                        <i class="fas fa-certificate" style="color: var(--accent-orange); font-size: 24px;"></i>
+                        <span style="font-weight: 800; color: #1e293b; margin-left: 8px;">Udah Komitmen ya! Harus Dilakuin.</span>
+                    </div>
+                </div>
+                <button id="btn-next-commit" class="btn-next-step" onclick="revealNextStep(this)" style="display: none;">Materi Selanjutnya <i class="fas fa-arrow-down"></i></button>
+            </div>
+
+            <div class="edu-step">
+            <!-- 10. Profil Dokter Referensi -->
+            <div class="edu-box-light">
+                <h3 class="edu-sub-title"><i class="fas fa-users"></i> Pihak yang <span class="highlight-marker" style="margin: 0 8px;">Terlibat</span></h3>
+                <p style="font-size: 16px; color: #334155; font-weight: 600; margin-bottom: 25px; text-align: center;">Website edukasi kesehatan mata ini disusun sebagai bagian dari penelitian skripsi dengan bimbingan dan arahan dari dosen pembimbing serta dosen penguji.</p>
+                
+                <div class="doc-grid">
+                    <!-- Pembimbing 1 -->
+                    <div class="doc-card">
+                        <div class="doc-img-box">
+                            <img src="abbasiah.png" class="doc-img" alt="Dr. Abbasiah">
+                        </div>
+                        <div class="doc-name">Dr. Abbasiah, SKM., M. Kep</div>
+                        <div class="doc-spec">Pembimbing 1</div>
+                        <p style="font-size: 12px; color: #64748b; margin-bottom: 10px; font-weight: 600;">NIP. 197311042005012002</p>
+                    </div>
+
+                    <!-- Pembimbing 2 -->
+                    <div class="doc-card">
+                        <div class="doc-img-box">
+                            <img src="aryirfan.png" class="doc-img" alt="Ary Irfan">
+                        </div>
+                        <div class="doc-name">Ary Irfan, S. Pd., M. Kes</div>
+                        <div class="doc-spec">Pembimbing 2</div>
+                        <p style="font-size: 12px; color: #64748b; margin-bottom: 10px; font-weight: 600;">NIP. 197001181994031002</p>
+                    </div>
+
+                    <!-- Penguji 1 -->
+                    <div class="doc-card">
+                        <div class="doc-img-box">
+                            <img src="winda.png" class="doc-img" alt="Winda Triana">
+                        </div>
+                        <div class="doc-name">Winda Triana, S. Pd., M. Kes</div>
+                        <div class="doc-spec">Penguji 1</div>
+                        <p style="font-size: 12px; color: #64748b; margin-bottom: 10px; font-weight: 600;">NIP. 16691116198803200001</p>
+                    </div>
+
+                    <!-- Penguji 2 -->
+                    <div class="doc-card">
+                        <div class="doc-img-box">
+                            <img src="egy.png" class="doc-img" alt="Egy Sunanda">
+                        </div>
+                        <div class="doc-name">Egy Sunanda Putra, S. Gz., M. Gz</div>
+                        <div class="doc-spec">Penguji 2</div>
+                        <p style="font-size: 12px; color: #64748b; margin-bottom: 10px; font-weight: 600;">NIP. 19930625202012003</p>
+                    </div>
+                </div>
+                
+                <span class="doc-disclaimer">“Website ini disusun sebagai syarat penyelesaian studi Diploma IV Promosi Kesehatan.”</span>
+            </div>
+
+            <!-- 13. Tentang Peneliti (New Section) -->
+            <div style="margin-top: 40px; background: #fff; border-radius: var(--radius-xl); padding: 40px 25px; box-shadow: var(--shadow-soft); text-align: center; border: 1px solid #e2e8f0; position: relative; overflow: hidden;">
+                <div style="position: absolute; top: 0; left: 0; width: 100%; height: 6px; background: linear-gradient(to right, var(--accent-blue), var(--accent-orange));"></div>
+                
+                <h3 style="font-size: 22px; font-weight: 800; color: var(--text-primary); margin-bottom: 25px;">Tentang Peneliti</h3>
+                
+                <div style="display: flex; flex-direction: column; align-items: center; gap: 15px;">
+                    <div style="width: 110px; height: 110px; border-radius: 50%; padding: 4px; background: white; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border: 2px solid #f1f5f9;">
+                        <img src="https://placehold.co/150x150/e2e8f0/1e293b?text=WR" alt="Windo" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                    </div>
+                    
+                    <div style="max-width: 600px;">
+                        <h4 style="font-size: 20px; font-weight: 800; color: #1e293b; margin-bottom: 5px;">Muhammad Windo Ramanza</h4>
+                        <div style="margin-bottom: 15px;">
+                            <span style="background: #eff6ff; color: #2563eb; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; letter-spacing: 0.5px;">MAHASISWA PROMOSI KESEHATAN</span>
+                        </div>
+                        <p style="color: #475569; font-size: 15px; line-height: 1.7; margin-bottom: 15px;">"Halo! Saya Windo. Website ini adalah bagian dari skripsi saya untuk membantu teman-teman remaja lebih sadar akan kesehatan mata. Semoga bermanfaat dan jangan lupa istirahatkan mata kalian ya! 👋"</p>
+                        <div style="font-size: 13px; color: #94a3b8; font-weight: 600; font-family: monospace;">NIM. PO71611220060</div>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </section>
+
+        <section id="calibration" class="section">
+            <h2>Kalibrasi Layar</h2>
+            <p class="subtitle" style="font-size: 14px;">Tempelkan kartu KTP/ATM di layar. Geser slider sampai lebar kotak abu-abu SAMA PERSIS dengan lebar kartu.</p>
+            <div class="cal-box" id="calBox">Kartu Standar (85.6mm)</div>
+            <input type="range" min="200" max="600" value="300" id="calSlider" oninput="runCalUpdate()">
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn-primary" onclick="saveCalibration()">Simpan Kalibrasi</button>
+            </div>
+        </section>
+
+        <section id="test-acuity" class="section-fullscreen">
+            <div style="text-align: center; padding: 5px; font-size: 12px; color: #888;">
+                Jarak Mata: <span style="font-weight: bold; color: #333;">50 cm</span> dari layar.
+            </div>
+            <div class="snellen-container">
+                <div id="snellen-char" class="snellen-e">E</div>
+            </div>
+            <div class="controls-wrapper">
+                <p style="text-align: center; margin-bottom: 10px; font-weight: 500;">Arah Huruf E?</p>
+                <div class="controls-grid">
+                    <div></div>
+                    <button class="ctrl-btn" onclick="handleSnellenInput('up')"><i class="fas fa-chevron-up"></i></button>
+                    <div></div>
+                    <button class="ctrl-btn" onclick="handleSnellenInput('left')"><i class="fas fa-chevron-left"></i></button>
+                    <button class="ctrl-btn" onclick="handleSnellenInput('down')"><i class="fas fa-chevron-down"></i></button>
+                    <button class="ctrl-btn" onclick="handleSnellenInput('right')"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div style="text-align: center; margin-top: 15px;">
+                     <button class="btn-secondary" onclick="navigate('home')">Batal</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="test-color" class="section">
+            <h2>Tes Buta Warna</h2>
+            <p id="ishihara-progress" style="text-align: center; color: #888;">Soal 1 dari 9</p>
+            
+            <div class="test-box-centered">
+                <div class="ishihara-container">
+                    <div id="ishihara-loader" class="loader"></div>
+                    <img id="ishihara-img" src="" class="ishihara-img" alt="Ishihara">
+                </div>
+            </div>
+            
+            <div style="text-align: center; max-width: 300px; margin: 0 auto;">
+                <p style="margin-bottom: 10px;">Angka berapa yang terlihat?</p>
+                <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                    <input type="number" id="color-input" placeholder="Angka..." disabled 
+                           style="flex:1; padding: 12px; border-radius: 12px; border: 1px solid #ccc; font-size: 18px; text-align: center; transition: 0.3s; background-color: #f9f9f9;">
+                </div>
+                <button id="btn-next-ishihara" class="btn-primary" onclick="nextIshihara()" style="margin-bottom: 10px;" disabled>Lanjut</button>
+                <button id="btn-skip-ishihara" class="btn-secondary" onclick="skipIshihara()" disabled>Tidak melihat angka</button>
+            </div>
+        </section>
+
+        <section id="test-astigmatism" class="section">
+            <h2>Tes Silinder</h2>
+            <div style="background: #fff8e1; padding: 10px; border-radius: 10px; font-size: 12px; color: #b07e05; margin-bottom: 20px; text-align: center;">
+                Tutup satu mata dengan tangan, lalu ganti mata satunya.
+            </div>
+            <div class="test-box-centered">
+                <div class="radial-chart"></div>
+            </div>
+            <div style="text-align: center;">
+                <p style="margin-bottom: 20px;">Apakah ada garis yang terlihat <strong>lebih tebal/hitam</strong>?</p>
+                <button class="btn-primary" onclick="finishTest('asti', 'Indikasi', 'Mata Silinder', 'Garis yang tidak rata adalah tanda astigmatisme.', false)" style="background-color: var(--danger); margin-bottom: 10px;">Ya, Ada yang beda</button>
+                <button class="btn-primary" onclick="finishTest('asti', 'Normal', 'Normal', 'Semua garis terlihat sama rata.', true)" style="background-color: var(--success);">Tidak, Semua Sama</button>
+            </div>
+        </section>
+
+        <section id="test-contrast" class="section">
+            <h2>Tes Kontras</h2>
+            <p class="subtitle">Ketuk lingkaran yang muncul samar-samar.</p>
+            <div class="test-box-centered" style="position: relative; padding: 0; overflow: hidden; height: 340px;">
+                <div id="contrast-target" style="width: 80px; height: 80px; background: #000; border-radius: 50%; position: absolute; cursor: pointer;" onclick="hitContrast()"></div>
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <p style="font-weight: bold; font-size: 20px;">Skor: <span id="cont-score-disp">0</span></p>
+                <button class="btn-secondary" onclick="finishContrast()">Selesai</button>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="res-modal" class="modal-overlay">
+        <div class="modal-box">
+            <div id="res-icon" class="res-icon"></div>
+            <h3 id="res-title" style="margin-bottom: 10px;">Title</h3>
+            <div id="res-val" style="font-family: monospace; font-size: 18px; background: #f0f0f0; padding: 5px 15px; border-radius: 8px; display: inline-block; margin-bottom: 15px;">Value</div>
+            <p id="res-desc" style="color: #666; font-size: 14px; margin-bottom: 25px;">Description</p>
+            <button class="btn-primary" onclick="closeModal()">Mengerti</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

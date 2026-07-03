@@ -1,0 +1,206 @@
+/* SADARI.css */
+
+/* --- VARIABEL WARNA & TEMA --- */
+:root {
+    --pink-primary: #FF69B4;
+    --pink-light: #FFE4E1;
+    --pink-hover: #FF1493;
+    --bg-color: #FFF5F7;
+    --white: #FFFFFF;
+    --text-dark: #2D3748;
+    --text-gray: #718096;
+    --success: #48BB78;
+    --danger: #F56565;
+    --shadow-soft: 0 10px 25px rgba(255, 105, 180, 0.15);
+    --radius-md: 16px;
+    --radius-lg: 24px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Nunito', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* --- PROGRESS BAR SCROLL --- */
+.progress-container {
+    position: fixed;
+    top: 0; z-index: 1000;
+    width: 100%; height: 6px;
+    background: var(--pink-light);
+}
+.progress-bar {
+    height: 6px; background: var(--pink-primary); width: 0%;
+    border-radius: 0 5px 5px 0;
+}
+
+/* --- LAYOUT UMUM & SECTION --- */
+.section {
+    max-width: 1000px; margin: 0 auto;
+    padding: 60px 20px; position: relative; z-index: 10;
+}
+h2 { text-align: center; color: var(--pink-hover); font-size: 32px; margin-bottom: 20px; font-weight: 900;}
+h3 { color: var(--text-dark); font-weight: 800; }
+.pink-text { color: var(--pink-primary); }
+
+/* --- BUTTONS --- */
+.btn-cta {
+    display: inline-block; background: var(--pink-primary); color: var(--white);
+    padding: 14px 30px; border-radius: 50px; font-size: 18px; font-weight: 800;
+    text-decoration: none; border: none; cursor: pointer;
+    box-shadow: 0 6px 15px rgba(255, 105, 180, 0.4); transition: transform 0.3s, box-shadow 0.3s;
+}
+.btn-cta:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(255, 105, 180, 0.6); background: var(--pink-hover); }
+
+/* --- HERO SECTION --- */
+.hero { text-align: center; padding-top: 80px; }
+.hero-content {
+    background: var(--white); padding: 40px; border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+}
+.video-wrapper {
+    position: relative; padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+    height: 0; overflow: hidden; max-width: 100%;
+    border-radius: var(--radius-md); margin-bottom: 30px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+.video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+.hero .title { font-size: 42px; color: var(--pink-hover); margin-bottom: 10px; font-weight: 900;}
+.hero .subtitle { font-size: 18px; color: var(--text-gray); margin-bottom: 30px; font-weight: 600;}
+
+/* --- APA ITU INFO BOX --- */
+.info-box {
+    background: var(--white); border: 2px dashed var(--pink-light);
+    padding: 40px; border-radius: var(--radius-lg); text-align: center;
+    box-shadow: var(--shadow-soft);
+}
+.icon-large { font-size: 60px; margin-bottom: 20px; }
+
+/* --- GRID RISIKO --- */
+.grid-risiko { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+.card-risiko {
+    background: var(--white); padding: 25px 20px; border-radius: var(--radius-md);
+    text-align: center; box-shadow: var(--shadow-soft); transition: 0.3s;
+    border-bottom: 4px solid var(--pink-light);
+}
+.card-risiko:hover { transform: translateY(-8px); border-bottom-color: var(--pink-primary); }
+.card-risiko i { font-size: 35px; color: var(--pink-primary); margin-bottom: 15px; }
+.card-risiko p { font-size: 15px; font-weight: 700; color: var(--text-dark); }
+
+/* --- HIGHLIGHT BOX (PENTING) --- */
+.highlight-box {
+    background: linear-gradient(135deg, var(--pink-primary) 0%, var(--pink-hover) 100%);
+    color: var(--white); padding: 40px; border-radius: var(--radius-lg);
+    display: flex; align-items: center; gap: 30px; box-shadow: var(--shadow-soft);
+}
+.highlight-icon { font-size: 80px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2)); }
+.highlight-text h2 { color: var(--white); text-align: left; margin-bottom: 10px; }
+.highlight-text p { font-size: 18px; font-weight: 600; line-height: 1.5; }
+
+/* --- SADARI WAKTU & BATAS --- */
+.waktu-box, .batas-area-box {
+    background: var(--white); padding: 30px; border-radius: var(--radius-md);
+    text-align: center; box-shadow: var(--shadow-soft); margin-bottom: 30px;
+}
+.area-diagram {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin-top: 20px;
+}
+.area-item {
+    background: var(--pink-light); padding: 12px 20px; border-radius: 30px;
+    font-size: 14px; font-weight: 600; color: var(--text-dark);
+}
+
+/* --- INTERACTIVE STEPS --- */
+.step-container {
+    background: var(--white); padding: 40px; border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft); text-align: center;
+}
+.step-nav {
+    display: flex; justify-content: center; gap: 10px; margin-bottom: 30px; flex-wrap: wrap;
+}
+.step-btn {
+    width: 45px; height: 45px; border-radius: 50%; font-size: 18px; font-weight: 800;
+    border: 2px solid var(--pink-light); background: var(--white); color: var(--text-gray);
+    cursor: pointer; transition: 0.3s; outline: none;
+}
+.step-btn.active {
+    background: var(--pink-primary); color: var(--white); border-color: var(--pink-primary);
+    transform: scale(1.1); box-shadow: 0 4px 10px rgba(255, 105, 180, 0.4);
+}
+
+.step-content {
+    display: none; animation: fadeInStep 0.5s ease;
+}
+.step-content.active { display: block; }
+.step-icon { font-size: 80px; color: var(--pink-primary); margin-bottom: 20px; }
+.step-content p { max-width: 600px; margin: 15px auto 0; font-size: 16px; color: var(--text-gray); font-weight: 600; }
+
+.step-controls { margin-top: 30px; display: flex; justify-content: center; gap: 15px; }
+.btn-step {
+    padding: 10px 25px; border-radius: 30px; border: none; background: #EDF2F7;
+    color: var(--text-dark); font-weight: 700; cursor: pointer; transition: 0.2s; font-size: 16px;
+}
+.btn-step:hover:not(:disabled) { background: var(--pink-light); color: var(--pink-primary); }
+.btn-step:disabled { opacity: 0.5; cursor: not-allowed; }
+
+@keyframes fadeInStep {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- QUIZ SECTION --- */
+.quiz-container {
+    background: var(--white); border-radius: var(--radius-lg); padding: 40px;
+    box-shadow: var(--shadow-soft); border: 3px solid var(--pink-light);
+    text-align: center;
+}
+.quiz-header { margin-bottom: 30px; }
+#question-text { font-size: 20px; margin-bottom: 25px; color: var(--text-dark); }
+.quiz-options { display: flex; flex-direction: column; gap: 12px; max-width: 500px; margin: 0 auto; }
+.opt-btn {
+    background: #F7FAFC; border: 2px solid #E2E8F0; padding: 15px 20px;
+    border-radius: 12px; font-size: 16px; font-weight: 700; color: var(--text-dark);
+    cursor: pointer; transition: 0.2s; text-align: left;
+}
+.opt-btn:hover { background: var(--pink-light); border-color: var(--pink-primary); }
+.opt-btn.correct { background: #C6F6D5; border-color: var(--success); color: #22543D; }
+.opt-btn.wrong { background: #FED7D7; border-color: var(--danger); color: #742A2A; }
+.hidden { display: none !important; }
+
+#quiz-result h2 { font-size: 60px; margin-bottom: 10px; }
+#quiz-result h3 { font-size: 24px; color: var(--pink-hover); margin-bottom: 10px; }
+#quiz-result p { font-size: 18px; font-weight: 600; }
+
+/* --- FOOTER --- */
+.footer { background: var(--text-dark); color: var(--white); padding: 60px 20px 30px; text-align: center; }
+.footer h2 { color: var(--white); margin-bottom: 15px; }
+.footer p { font-size: 16px; font-weight: 600; color: #A0AEC0;}
+
+/* --- ANIMATIONS & SHAPES --- */
+.fade-in {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+.bg-shape { position: fixed; border-radius: 50%; z-index: 1; filter: blur(60px); opacity: 0.5; pointer-events: none;}
+.shape-1 { width: 300px; height: 300px; background: var(--pink-light); top: -50px; left: -100px; }
+.shape-2 { width: 400px; height: 400px; background: #EBF4FF; bottom: -100px; right: -150px; }
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+    .hero .title { font-size: 32px; }
+    .highlight-box { flex-direction: column; text-align: center; padding: 30px 20px;}
+    .highlight-text h2 { text-align: center; }
+    .section { padding: 40px 15px; }
+    .icon-large { font-size: 50px; }
+}

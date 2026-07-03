@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>万剑归宗 - 赛博修仙 | Cyber Xianxia Sword Control</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: #000814;
+            font-family: 'Courier New', Courier, monospace;
+            user-select: none;
+        }
+        #canvas-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+        }
+        #ui-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .header {
+            text-align: center;
+            text-shadow: 0 0 15px #00f0ff;
+        }
+        h1 {
+            margin: 0;
+            color: #00f0ff;
+            font-size: 42px;
+            letter-spacing: 8px;
+            font-weight: 900;
+        }
+        h2 {
+            margin: 5px 0 0 0;
+            color: #fff;
+            font-size: 14px;
+            opacity: 0.8;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+        #status {
+            color: #ffd700;
+            font-size: 18px;
+            text-shadow: 0 0 5px #ffd700;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px;
+            border-radius: 4px;
+            align-self: center;
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            backdrop-filter: blur(5px);
+        }
+        #loading {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000814;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #00f0ff;
+            transition: opacity 0.5s;
+        }
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(0, 240, 255, 0.1);
+            border-top: 4px solid #00f0ff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        
+        /* Hide the video element, we only need the data */
+        .input_video {
+            display: none;
+        }
+        
+        .controls-hint {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            text-align: right;
+            color: rgba(255,255,255,0.5);
+            font-size: 12px;
+            line-height: 1.5;
+        }
+        .key { color: #00f0ff; font-weight: bold; }
+    </style>
+    
+    <!-- MediaPipe Dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <div id="loading">
+        <div class="spinner"></div>
+        <div id="loading-text">INITIALIZING IMMORTAL REALM...</div>
+        <div style="font-size: 12px; margin-top: 15px; color: #666;">Please allow camera access to cultivate</div>
+    </div>
+
+    <div id="ui-layer">
+        <div class="header">
+            <h1>万剑归宗</h1>
+            <h2>Cyber Xianxia: Sword Control</h2>
+        </div>
+        <div id="status">SYSTEM IDLE - AWAITING HAND SIGNALS</div>
+        <div class="controls-hint">
+            <span class="key">OPEN PALM</span>: Disperse / Shield<br>
+            <span class="key">FIST</span>: Gather / Attack<br>
+            <span class="key">POINT</span>: Directional Beam
+        </div>
+    </div>
+
+    <video class="input_video"></video>
+    <div id="canvas-container"></div>
+
+    <!-- Main Logic -->
+    <script type="module">
+        import * as THREE from 'https://cdn.skypack.dev/three@0.136.0';
+        import { EffectComposer } from 'https://cdn.skypack.dev/three@0.136.0/examples/jsm/postprocessing/EffectComposer.js';
+        import { RenderPass } from 'https://cdn.skypack.dev/three@0.136.0/examples/jsm/postprocessing/RenderPass.js';
+        import { UnrealBloomPass } from 'https://cdn.skypack.dev/three@0.136.0/examples/jsm/postprocessing/UnrealBloomPass.js';
+
+        // --- CONFIGURATION ---
+        const CONFIG = {
+            swordCount: 300,
+            swordColor: 0x00f0ff,
+            coreColor: 0xffffff,
+            bgTop: 0x000814,
+            bgBottom: 0x0a1a2f,
+            bloomStrength: 1.5,
+            bloomRadius: 0.4,
+            bloomThreshold: 0.1
+        };
+
+        // --- STATE MANAGEMENT ---
+        const state = {
+            gesture: 'IDLE', // IDLE, DISPERSE, GATHER, POINT
+            handPos: new THREE.Vector3(0, 0, 0),
+            targetPos: new THREE.Vector3(0, 0, -5),
+            isRightHand: true
+        };
+
+        // --- THREE.JS SETUP ---
+        const container = document.getElementById('canvas-container');
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(CONFIG.bgTop, 0.02);
+
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.z = 5;
+
+        const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "high-performance" });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.toneMapping = THREE.ReinhardToneMapping;
+        container.appendChild(renderer.domElement);
+
+        // Post-Processing (Bloom)
+        const renderScene = new RenderPass(scene, camera);
+        const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 1.5, 0.4, 0.85);
+        bloomPass.threshold = CONFIG.bloomThreshold;
+        bloomPass.strength = CONFIG.bloomStrength;
+        bloomPass.radius = CONFIG.bloomRadius;
+
+        const composer = new EffectComposer(renderer);
+        composer.addPass(renderScene);
+        composer.addPass(bloomPass);
+
+        // Background (Cosmic Void)
+        const starGeo = new THREE.BufferGeometry();
+        const starCount = 2000;
+        const starPos = new Float32Array(starCount * 3);
+        for(let i=0; i<starCount*3; i++) {
+            starPos[i] = (Math.random() - 0.5) * 100;
+        }
+        starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+        const starMat = new THREE.PointsMaterial({color: 0xffffff, size: 0.1, transparent: true, opacity: 0.8});
+        const stars = new THREE.Points(starGeo, starMat);
+        scene.add(stars);
+
+        // --- SWORD SYSTEM (InstancedMesh) ---
+        // Sword Geometry: A long thin cone/pyramid
+        const swordGeo = new THREE.ConeGeometry(0.05, 1.5, 4);
+        swordGeo.rotateX(Math.PI / 2); // Point forward
+        const swordMat = new THREE.MeshBasicMaterial({ 
+            color: CONFIG.swordColor,
+            toneMapped: false // Important for bloom
+        });
+
+        const swordMesh = new THREE.InstancedMesh(swordGeo, swordMat, CONFIG.swordCount);
+        scene.add(swordMesh);
+
+        // Physics Data for Swords
+        const dummy = new THREE.Object3D();
+        const swordsData = [];
+
+        for (let i = 0; i < CONFIG.swordCount; i++) {
+            swordsData.push({
+                position: new THREE.Vector3((Math.random()-0.5)*10, (Math.random()-0.5)*10, (Math.random()-0.5)*5 - 5),
+                velocity: new THREE.Vector3(0,0,0),
+                acceleration: new THREE.Vector3(0,0,0),
+                maxSpeed: 0.2 + Math.random() * 0.1,
+                maxForce: 0.01 + Math.random() * 0.01,
+                angleOffset: Math.random() * Math.PI * 2
+            });
+        }
+
+        // --- PARTICLES (Golden Qi) ---
+        const particleCount = 200;
+        const pGeo = new THREE.BufferGeometry();
+        const pPos = new Float32Array(particleCount * 3);
+        const pVel = [];
+        for(let i=0; i<particleCount; i++) {
+            pPos[i*3] = 0; pPos[i*3+1] = 0; pPos[i*3+2] = 0;
+            pVel.push(new THREE.Vector3((Math.random()-0.5)*0.1, (Math.random()-0.5)*0.1, (Math.random()-0.5)*0.1));
+        }
+        pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+        const pMat = new THREE.PointsMaterial({
+            color: 0xffd700,
+            size: 0.15,
+            blending: THREE.AdditiveBlending,
+            transparent: true,
+            opacity: 0.6
+        });
+        const particles = new THREE.Points(pGeo, pMat);
+        scene.add(particles);
+
+        // --- MEDIAPIPE HANDS SETUP ---
+        const videoElement = document.getElementsByClassName('input_video')[0];
+        const statusElement = document.getElementById('status');
+        const loadingElement = document.getElementById('loading');
+
+        function onResults(results) {
+            loadingElement.style.opacity = 0;
+            setTimeout(() => loadingElement.style.display = 'none', 500);
+
+            if (results.multiHandLandmarks && results.multiHandLandmarks.length > 0) {
+                const landmarks = results.multiHandLandmarks[0]; // Use primary hand
+                
+                // 1. Map Coordinates (2D Video -> 3D World)
+                // MediaPipe: x (0-1 left-right), y (0-1 top-bottom)
+                // Three.js: x (-w to w), y (h to -h)
+                const x = (1 - landmarks[9].x) * 10 - 5; // Flip X for mirror effect
+                const y = (1 - landmarks[9].y) * 8 - 4;
+                const z = -landmarks[9].z * 10 - 2; // Depth estimation
+                
+                state.handPos.set(x, y, Math.max(z, -8)); // Clamp depth
+
+                // 2. Gesture Recognition
+                detectGesture(landmarks);
+            } else {
+                state.gesture = 'IDLE';
+                statusElement.innerText = "SYSTEM IDLE - NO HAND DETECTED";
+                statusElement.style.color = "#888";
+            }
+        }
+
+        function detectGesture(lm) {
+            // Simple geometry based gesture detection
+            const wrist = lm[0];
+            const thumbTip = lm[4];
+            const indexTip = lm[8];
+            const middleTip = lm[12];
+            const ringTip = lm[16];
+            const pinkyTip = lm[20];
+
+            // Calculate distance of fingertips to wrist
+            const dIndex = dist(indexTip, wrist);
+            const dMiddle = dist(middleTip, wrist);
+            const dRing = dist(ringTip, wrist);
+            const dPinky = dist(pinkyTip, wrist);
+
+            // Thresholds (approximate)
+            const EXTENDED_THRESH = 0.3; 
+            const CLOSED_THRESH = 0.25;
+
+            // Logic
+            const isIndexOpen = dIndex > EXTENDED_THRESH;
+            const isMiddleOpen = dMiddle > EXTENDED_THRESH;
+            const isRingOpen = dRing > EXTENDED_THRESH;
+            const isPinkyOpen = dPinky > EXTENDED_THRESH;
+
+            // FIST: All fingers closed
+            if (!isIndexOpen && !isMiddleOpen && !isRingOpen && !isPinkyOpen) {
+                state.gesture = 'GATHER';
+                statusElement.innerText = "⚠️ GESTURE: SWORD ATTACK (FIST)";
+                statusElement.style.color = "#ff0055";
+            }
+            // POINT: Index open, others closed
+            else if (isIndexOpen && !isMiddleOpen && !isRingOpen && !isPinkyOpen) {
+                state.gesture = 'POINT';
+                statusElement.innerText = "⚡ GESTURE: BEAM ATTACK (POINT)";
+                statusElement.style.color = "#00f0ff";
+            }
+            // OPEN PALM: All open
+            else if (isIndexOpen && isMiddleOpen && isRingOpen) {
+                state.gesture = 'DISPERSE';
+                statusElement.innerText = "🛡️ GESTURE: SHIELD FORMATION (PALM)";
+                statusElement.style.color = "#00ff88";
+            }
+            else {
+                state.gesture = 'IDLE';
+                statusElement.innerText = "SYSTEM IDLE";
+                statusElement.style.color = "#ffd700";
+            }
+        }
+
+        function dist(a, b) {
+            return Math.sqrt(Math.pow(a.x - b.x, 2) + Math.pow(a.y - b.y, 2));
+        }
+
+        const hands = new Hands({locateFile: (file) => {
+            return `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`;
+        }});
+        hands.setOptions({
+            maxNumHands: 1,
+            modelComplexity: 1,
+            minDetectionConfidence: 0.7,
+            minTrackingConfidence: 0.6
+        });
+        hands.onResults(onResults);
+
+        const cameraUtils = new Camera(videoElement, {
+            onFrame: async () => {
+                await hands.send({image: videoElement});
+            },
+            width: 640,
+            height: 480
+        });
+        cameraUtils.start();
+
+        // --- ANIMATION LOOP ---
+        const clock = new THREE.Clock();
+
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            const time = clock.getElapsedTime();
+            const delta = clock.getDelta();
+
+            // Update Swords
+            for (let i = 0; i < CONFIG.swordCount; i++) {
+                const sword = swordsData[i];
+                let target = new THREE.Vector3();
+
+                // BEHAVIOR LOGIC
+                if (state.gesture === 'IDLE') {
+                    // Vortex Idle
+                    const angle = time * 0.5 + sword.angleOffset;
+                    const radius = 3 + Math.sin(time * 2 + i) * 0.5;
+                    target.set(
+                        Math.cos(angle) * radius,
+                        Math.sin(angle) * radius,
+                        -5 + Math.sin(time + i) * 1
+                    );
+                    sword.maxSpeed = 0.1;
+                } 
+                else if (state.gesture === 'DISPERSE') {
+                    // Defensive Shield Ring
+                    const angle = (i / CONFIG.swordCount) * Math.PI * 2 + time;
+                    const radius = 4;
+                    target.set(
+                        state.handPos.x + Math.cos(angle) * radius,
+                        state.handPos.y + Math.sin(angle) * radius,
+                        state.handPos.z
+                    );
+                    sword.maxSpeed = 0.3;
+                }
+                else if (state.gesture === 'GATHER') {
+                    // Converge to hand, then shoot forward
+                    // Phase 1: Converge
+                    target.copy(state.handPos);
+                    // Add some jitter
+                    target.x += (Math.random()-0.5);
+                    target.y += (Math.random()-0.5);
+                    
+                    // If close enough, shoot!
+                    if (sword.position.distanceTo(state.handPos) < 2) {
+                        // Shoot forward (-z)
+                        sword.velocity.z -= 1.5; // Impulse
+                        sword.velocity.x += (Math.random()-0.5)*0.2;
+                        sword.velocity.y += (Math.random()-0.5)*0.2;
+                    }
+                    sword.maxSpeed = 0.8;
+                }
+                else if (state.gesture === 'POINT') {
+                    // Beam in direction of hand (simplified to center screen for now)
+                    // Or create a line formation
+                    const offset = (i - CONFIG.swordCount/2) * 0.05;
+                    target.set(
+                        state.handPos.x + offset,
+                        state.handPos.y,
+                        state.handPos.z - 10 // Shoot forward from hand
+                    );
+                    sword.maxSpeed = 0.6;
+                }
+
+                // PHYSICS: Steering Behavior (Seek)
+                const desired = new THREE.Vector3().subVectors(target, sword.position);
+                const d = desired.length();
+                
+                // Arrive behavior (slow down when close)
+                if (d < 2) {
+                    const m = THREE.MathUtils.mapLinear(d, 0, 2, 0, sword.maxSpeed);
+                    desired.setLength(m);
+                } else {
+                    desired.setLength(sword.maxSpeed);
+                }
+
+                const steer = new THREE.Vector3().subVectors(desired, sword.velocity);
+                steer.clampLength(0, sword.maxForce);
+                
+                sword.acceleration.add(steer);
+                sword.velocity.add(sword.acceleration);
+                sword.position.add(sword.velocity);
+                sword.acceleration.set(0,0,0); // Reset accel
+
+                // Rotation: Face velocity
+                if (sword.velocity.lengthSq() > 0.001) {
+                    // Create a dummy target to look at
+                    const lookTarget = new THREE.Vector3().copy(sword.position).add(sword.velocity);
+                    dummy.position.copy(sword.position);
+                    dummy.lookAt(lookTarget);
+                    // Swords point up in geometry, so we might need to adjust rotation
+                    dummy.rotateX(-Math.PI/2); 
+                    dummy.updateMatrix();
+                } else {
+                    dummy.position.copy(sword.position);
+                    dummy.updateMatrix();
+                }
+
+                swordMesh.setMatrixAt(i, dummy.matrix);
+            }
+            swordMesh.instanceMatrix.needsUpdate = true;
+
+            // Update Particles (Golden Qi)
+            const positions = particles.geometry.attributes.position.array;
+            for(let i=0; i<particleCount; i++) {
+                // Move particles towards hand if gathering
+                if (state.gesture === 'GATHER') {
+                    const px = positions[i*3];
+                    const py = positions[i*3+1];
+                    const pz = positions[i*3+2];
+                    const pVec = new THREE.Vector3(px, py, pz);
+                    
+                    const dir = new THREE.Vector3().subVectors(state.handPos, pVec).normalize().multiplyScalar(0.2);
+                    positions[i*3] += dir.x;
+                    positions[i*3+1] += dir.y;
+                    positions[i*3+2] += dir.z;
+
+                    // Reset if too close
+                    if (pVec.distanceTo(state.handPos) < 0.5) {
+                        positions[i*3] = state.handPos.x + (Math.random()-0.5)*5;
+                        positions[i*3+1] = state.handPos.y + (Math.random()-0.5)*5;
+                        positions[i*3+2] = state.handPos.z + (Math.random()-0.5)*5;
+                    }
+                } else {
+                    // Idle float
+                    positions[i*3+1] += Math.sin(time + i)*0.01;
+                }
+            }
+            particles.geometry.attributes.position.needsUpdate = true;
+
+            // Camera Shake on Attack
+            if (state.gesture === 'GATHER' || state.gesture === 'POINT') {
+                camera.position.x = (Math.random() - 0.5) * 0.05;
+                camera.position.y = (Math.random() - 0.5) * 0.05;
+            } else {
+                camera.position.x = THREE.MathUtils.lerp(camera.position.x, 0, 0.1);
+                camera.position.y = THREE.MathUtils.lerp(camera.position.y, 0, 0.1);
+            }
+
+            composer.render();
+        }
+
+        // Handle Resize
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            composer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        animate();
+    </script>
+</body>
+</html>

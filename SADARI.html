@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edukasi SADARI - Deteksi Dini Kanker Payudara</title>
+    <!-- Menggunakan font ramah (Nunito) dan FontAwesome untuk icon -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="SADARI.css">
+</head>
+<body>
+
+    <!-- Progress Bar saat Scroll -->
+    <div class="progress-container">
+        <div class="progress-bar" id="myBar"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="hero section fade-in">
+        <div class="hero-content">
+            <div class="video-wrapper">
+                <!-- Embed YouTube Edukasi (Contoh animasi edukasi) -->
+                <iframe src="https://www.youtube.com/embed/Pj1L90B4pL4?rel=0" title="Edukasi SADARI" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <h1 class="title">Deteksi Dini Kanker Payudara</h1>
+            <p class="subtitle">Yuk, Kenali Tubuhmu Sejak Dini! Periksa payudaramu sendiri itu mudah dan penting banget lho, *girls*.</p>
+            <a href="#apa-itu" class="btn-cta">Mulai Belajar <i class="fas fa-arrow-down"></i></a>
+        </div>
+    </header>
+
+    <!-- Apa Itu Kanker Payudara -->
+    <section id="apa-itu" class="section fade-in">
+        <div class="info-box">
+            <i class="fas fa-ribbon icon-large pink-text"></i>
+            <h2>Apa Itu Kanker Payudara?</h2>
+            <p>Secara sederhana, kanker payudara adalah pertumbuhan sel-sel yang tidak normal (kanker) yang berasal dari <strong>kelenjar</strong>, <strong>saluran</strong>, maupun <strong>jaringan</strong> di dalam payudara kita.</p>
+        </div>
+    </section>
+
+    <!-- Faktor Risiko -->
+    <section class="section fade-in">
+        <h2>Faktor Risiko ⚠️</h2>
+        <p style="text-align: center; margin-bottom: 30px; color: var(--text-gray);">Beberapa hal ini bisa meningkatkan risiko seseorang terkena kanker payudara. Sebagian dari ini mungkin terjadi saat dewasa nanti, tapi penting buat tahu dari sekarang ya!</p>
+        
+        <div class="grid-risiko">
+            <div class="card-risiko"><i class="fas fa-hamburger"></i><p>Pola makan buruk (tinggi lemak, rendah serat)</p></div>
+            <div class="card-risiko"><i class="fas fa-notes-medical"></i><p>Riwayat operasi/tumor payudara</p></div>
+            <div class="card-risiko"><i class="fas fa-calendar-alt"></i><p>Haid pertama kurang dari usia 12 tahun</p></div>
+            <div class="card-risiko"><i class="fas fa-smoking"></i><p>Merokok atau sering terpapar asap rokok</p></div>
+            <div class="card-risiko"><i class="fas fa-baby"></i><p>Tidak pernah menyusui (saat dewasa)</p></div>
+            <div class="card-risiko"><i class="fas fa-female"></i><p>Menopause di atas usia 50 tahun</p></div>
+            <div class="card-risiko"><i class="fas fa-users"></i><p>Punya riwayat keluarga kanker payudara</p></div>
+            <div class="card-risiko"><i class="fas fa-child"></i><p>Melahirkan anak pertama di atas usia 30 tahun</p></div>
+        </div>
+    </section>
+
+    <!-- Kenapa Deteksi Dini Itu Penting -->
+    <section class="section fade-in">
+        <div class="highlight-box">
+            <div class="highlight-icon">💡</div>
+            <div class="highlight-text">
+                <h2>Kenapa Deteksi Dini Itu Super Penting?</h2>
+                <p>Kanker payudara bisa disembuhkan jika ketahuan sejak awal. Jika benjolan ditemukan saat ukurannya sangat kecil (kurang dari 1 cm), <strong>peluang sembuhnya hampir 100%!</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Batas Area & SADARI Steps -->
+    <section class="section fade-in">
+        <h2>Cara Melakukan SADARI 🔍</h2>
+        <div class="waktu-box">
+            <i class="fas fa-clock pink-text" style="font-size: 24px; margin-bottom: 10px;"></i>
+            <h3>Kapan waktu terbaik melakukannya?</h3>
+            <p>Lakukan SADARI setiap bulan, <strong>pada hari ke-7 sampai hari ke-10</strong> dihitung dari hari pertama kamu haid.</p>
+        </div>
+
+        <!-- Diagram Batas Area -->
+        <div class="batas-area-box">
+            <h3>Batas Area Pemeriksaan SADARI</h3>
+            <div class="area-diagram">
+                <div class="area-item"><strong>Atas:</strong> Sampai ke tulang selangka</div>
+                <div class="area-item"><strong>Bawah:</strong> Sampai ke garis bawah payudara</div>
+                <div class="area-item"><strong>Tengah:</strong> Sampai ke pertengahan dada (tulang dada)</div>
+                <div class="area-item"><strong>Samping:</strong> Sampai ke arah ketiak</div>
+            </div>
+        </div>
+
+        <!-- Interactive Steps -->
+        <div class="step-container">
+            <div class="step-nav">
+                <button class="step-btn active" onclick="showStep(1)">1</button>
+                <button class="step-btn" onclick="showStep(2)">2</button>
+                <button class="step-btn" onclick="showStep(3)">3</button>
+                <button class="step-btn" onclick="showStep(4)">4</button>
+                <button class="step-btn" onclick="showStep(5)">5</button>
+                <button class="step-btn" onclick="showStep(6)">6</button>
+            </div>
+
+            <div class="step-content active" id="step-1">
+                <i class="fas fa-portrait step-icon"></i>
+                <h3>1. Cek di Depan Cermin</h3>
+                <p>Berdiri tegak di depan cermin tanpa baju. Perhatikan bentuk, ukuran, dan warna payudara. Apakah ada kerutan, cekungan, atau perubahan pada kulit/puting?</p>
+            </div>
+            <div class="step-content" id="step-2">
+                <i class="fas fa-child step-icon"></i>
+                <h3>2. Posisi Tangan di Pinggang</h3>
+                <p>Letakkan kedua tangan kuat-kuat di pinggang untuk mengencangkan otot dada. Perhatikan lagi payudaramu di cermin, cek apakah ada perubahan bentuk yang aneh saat otot menegang.</p>
+            </div>
+            <div class="step-content" id="step-3">
+                <i class="fas fa-hand-paper step-icon"></i>
+                <h3>3. Angkat Tangan & Raba</h3>
+                <p>Angkat salah satu tangan ke belakang kepala. Gunakan 3 jari tangan sebelahnya (telunjuk, tengah, manis) yang dirapatkan untuk mulai meraba payudara sebelahnya.</p>
+            </div>
+            <div class="step-content" id="step-4">
+                <i class="fas fa-sync-alt step-icon"></i>
+                <h3>4. Gerakan Rabaan</h3>
+                <p>Lakukan rabaan dengan tekanan lembut tapi mantap. Kamu bisa pakai 3 pola gerakan: <br><br> <strong>Melingkar</strong> (dari luar ke arah puting), <strong>Atas-Bawah</strong>, atau arah <strong>Lurus</strong> (dari tepi ke puting).</p>
+            </div>
+            <div class="step-content" id="step-5">
+                <i class="fas fa-hand-pointer step-icon"></i>
+                <h3>5. Cek Puting</h3>
+                <p>Pencet perlahan area puting dengan ibu jari dan telunjuk. Perhatikan apakah ada cairan yang keluar secara tidak wajar (darah atau cairan lengket).</p>
+            </div>
+            <div class="step-content" id="step-6">
+                <i class="fas fa-bed step-icon"></i>
+                <h3>6. Posisi Berbaring</h3>
+                <p>Berbaringlah dan letakkan bantal kecil di bawah bahu. Angkat satu tangan ke atas kepala dan raba payudara menggunakan tangan sebelahnya seperti pada langkah ke-3 dan ke-4.</p>
+            </div>
+
+            <div class="step-controls">
+                <button id="btn-prev" class="btn-step" onclick="changeStep(-1)" disabled>Sebelumnya</button>
+                <button id="btn-next" class="btn-step" onclick="changeStep(1)">Selanjutnya</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section class="section fade-in">
+        <div class="quiz-container">
+            <div class="quiz-header">
+                <h2>Mini Quiz! 🎮</h2>
+                <p>Yuk uji ingatanmu dari materi di atas!</p>
+            </div>
+            
+            <div id="quiz-box">
+                <h3 id="question-text">Pertanyaan akan muncul di sini...</h3>
+                <div class="quiz-options" id="quiz-options">
+                    <!-- Opsi jawaban muncul via JS -->
+                </div>
+            </div>
+
+            <div id="quiz-result" class="hidden">
+                <h2 id="result-emoji">🎉</h2>
+                <h3 id="result-title">Kerja Bagus!</h3>
+                <p>Skor Kamu: <strong id="result-score">0</strong> dari 3</p>
+                <button class="btn-cta" onclick="resetQuiz()" style="margin-top: 15px;">Main Lagi</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Footer -->
+    <footer class="footer fade-in">
+        <div class="footer-content">
+            <h2>Mulai peduli dari sekarang! 💕</h2>
+            <p>Tubuhmu adalah milikmu, merawatnya adalah bentuk cinta pada diri sendiri.</p>
+            <div style="margin-top: 20px;">
+                <a href="#" class="btn-cta" onclick="alert('Bagikan link website ini ke teman-temanmu ya!')">Ajak Temanmu Belajar Juga! <i class="fas fa-share-alt"></i></a>
+            </div>
+        </div>
+        
+        <div style="margin-top: 40px; font-size: 14px; opacity: 0.8;">
+            <p>&copy; 2024 Edukasi SADARI untuk Remaja - Dibuat untuk kesadaran kesehatan sejak dini.</p>
+        </div>
+    </footer>
+
+    <!-- Tumpukan Dekorasi Latar -->
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+
+    <script src="SADARI.js"></script>
+</body>
+</html>

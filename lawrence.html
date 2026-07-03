@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bagan PRECEDE-PROCEED SehatMataku</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    </script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            background-color: #f4f7f6;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 90%;
+            max-width: 1200px;
+        }
+        h2 { color: #2c3e50; text-align: center; }
+        .footer { margin-top: 20px; font-size: 0.9em; color: #7f8c8d; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Model Perencanaan Promosi Kesehatan (PRECEDE-PROCEED)</h2>
+        
+        <div class="mermaid">
+        graph TD
+            %% --- FASE PRECEDE (DIAGNOSIS) ---
+            subgraph PRECEDE [FASE 1-4: DIAGNOSIS]
+                F1[Fase 1: Diagnosis Sosial<br/>Kualitas Hidup]
+                F2[Fase 2: Diagnosis Epidemiologi<br/>Kesehatan]
+                F3[Fase 3: Diagnosis Perilaku & Lingkungan<br/>Paparan Gadget Siswa SMA]
+                F4[Fase 4: Diagnosis Pendidikan & Organisasional]
+                
+                F1 --- F2 --- F3 --- F4
+            end
+
+            %% --- FAKTOR INTERNAL ---
+            subgraph Factors [Determin Perilaku]
+                direction TB
+                PRE[Faktor Predisposisi:<br/>Pengetahuan & Sikap]
+                REI[Faktor Penguat:<br/>Dukungan Teman & Guru]
+                ENA[Faktor Kemungkinan:<br/>Akses Website SehatMataku]
+            end
+
+            F4 --> PRE
+            F4 --> REI
+            F4 --> ENA
+
+            %% --- PROMOSI KESEHATAN ---
+            subgraph PROMO [FASE 5: INTERVENSI]
+                direction LR
+                EDU[Pendidikan Kesehatan:<br/>Edukasi via Website]
+                POL[Kebijakan Sekolah]
+            end
+
+            EDU <--> PRE
+            EDU <--> REI
+            POL <--> ENA
+
+            %% --- FASE PROCEED (EVALUASI) ---
+            subgraph PROCEED [FASE 6-9: IMPLEMENTASI & EVALUASI]
+                direction LR
+                F6[Fase 6:<br/>Implementasi] --> F7[Fase 7:<br/>Evaluasi Proses]
+                F7 --> F8[Fase 8:<br/>Evaluasi Dampak]
+                F8 --> F9[Fase 9:<br/>Evaluasi Hasil]
+            end
+
+            PROMO --> F6
+            Factors -.-> F3
+            F3 -.-> F2
+            F2 -.-> F1
+        </div>
+
+        <div class="footer">
+            * Diadaptasi dari Model PRECEDE-PROCEED Lawrence Green (2005).
+        </div>
+    </div>
+
+</body>
+</html>
